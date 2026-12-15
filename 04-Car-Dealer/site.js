@@ -1,11 +1,11 @@
-const cars=site.cars;
+const cars=structuredClone(site.cars);
 const storageKey="showroom-"+site.name;
 let saved=new Set(), shortlist=false;
 try {
   const ids=JSON.parse(localStorage.getItem(storageKey)||"[]");
   saved=new Set(cars.filter(c=>ids.includes(c.id)).map(c=>c.id));
 } catch { /* Private windows can still keep a shortlist in memory. */ }
-const maxPrice=Math.max(...cars.map(c=>Math.ceil(c.price/1000)*1000));
+let maxPrice=Math.max(...cars.map(c=>Math.ceil(c.price/1000)*1000));
 $("#max").max=maxPrice;
 $("#max").value=maxPrice;
 const compact=matchMedia("(max-width:880px)");
@@ -32,6 +32,7 @@ function carCard(c){
   const price=make("div",rm(c.price),"price");
   price.append(make("span",tr("View car ↗","Lihat ↗")));
   content.append(make("h2",name(c)),make("small",info(c)),price);
+  if(site.dealerDemo)cover.append(dealer.badge(c));
   open.append(cover,content);
   const save=button("",()=>{
     if(saved.has(c.id))saved.delete(c.id);else saved.add(c.id);
@@ -54,7 +55,7 @@ function update(){
   $("#saved b").textContent=saved.size;
   $("aside output").textContent=rm(+$("#max").value);
   const query=$("#query").value.toLowerCase().trim();
-  const list=cars.filter(c=>(!shortlist||saved.has(c.id)) &&
+  const list=cars.filter(c=>(!site.dealerDemo || !$("#status").value || $("#status").value===dealer.state(c)) &&(!shortlist||saved.has(c.id)) &&
     (name(c)+" "+c.year).toLowerCase().includes(query) &&
     (!$("#make").value||$("#make").value===c.make) &&
     (!$("#body").value||$("#body").value===c.body) &&
@@ -75,7 +76,7 @@ function update(){
 }
 function reset(){
   $("#max").value=maxPrice;
-  for(const key of ["#query","#make","#body","#km"])$(key).value="";
+  for(const key of ["#query","#make","#body","#km","#status"])$(key).value="";
   update();
 }
 $("#stock").onclick=()=>{shortlist=false;reset()};
@@ -122,9 +123,10 @@ function calculator(price){
   return panel;
 }
 function view(c){
+  if(site.dealerDemo)return dealer.vehicle(c);
   const ask=tr("I would like to arrange a test drive.","Saya ingin membuat temu janji pandu uji.");
   openPanel(name(c),picture(c.image,name(c)),make("p",info(c)+"\n"+local(c.colour)+" · "+c.body+" · "+c.id),
     make("h3",rm(c.price)),calculator(c.price),make("b",tr("Request a test drive","Mohon pandu uji")),
     make("p",ask+"\n"+name(c)+" · "+c.id),channels(ask+"\n"+name(c)+" · "+c.id+" · "+rm(c.price)));
 }
-render();
+if(!site.dealerDemo)render();

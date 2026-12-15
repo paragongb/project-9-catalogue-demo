@@ -1,6 +1,7 @@
 // BUS-06 • Use [English, Malay] pairs or a single value for either language.
 const site={
   name:"Little Leap",
+  classroomDemo:true,
   description:["Primary tuition in Subang Jaya","Tuisyen sekolah rendah di Subang Jaya"],
   language:"en",whatsapp:"",email:"",
   address:"SS15, Subang Jaya, Selangor",

@@ -10,8 +10,12 @@
   <script defer src="config.js"></script>
   <script defer src="utilities.js"></script>
   <script defer src="site.js"></script>
+  <link rel="stylesheet" href="classroom.css">
+  <script defer src="classroom.js"></script>
 </head>
 <body>
+<div id="roles" hidden></div>
+<div id="centre">
 <header class="wrap">
   <a href="#home" class="brand"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 2l7 14 16 2-12 12 3 16-14-8-14 8 3-16L2 18l16-2Z" fill="#ffbd24"/><path d="M21 21v3m8-3v3m-9 4q5 6 10 0" fill="none"/></svg><span data-key="name"></span></a>
   <nav><a href="#subjects" data-en="Subjects" data-ms="Subjek"></a><a href="#classes" data-en="Timetable" data-ms="Jadual"></a><a href="#faq" data-en="FAQs" data-ms="Soalan lazim"></a></nav>
@@ -43,6 +47,8 @@
   <section class="wrap block" id="faq"><h2 data-en="Parents often ask…" data-ms="Soalan ibu bapa…"></h2><div></div></section>
 </main>
 <footer><div class="wrap"><b data-key="name"></b><span data-key="address"></span><button data-contact data-en="Contact us ↗" data-ms="Hubungi kami ↗"></button></div></footer>
+</div>
+<main id="campus" hidden></main>
 <dialog aria-labelledby="heading">
   <button class="close" aria-label="Close">×</button>
   <div id="content"></div>

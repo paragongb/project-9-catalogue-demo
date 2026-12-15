@@ -2,6 +2,7 @@
 const site = {
   name:"VANTAGE",
   language:"en",
+  dealerDemo:true, // false restores the enquiry-only showroom
   description:["Pre-owned performance cars in Kuala Lumpur","Kereta prestasi terpakai di Kuala Lumpur"],
   address:"Jalan Ampang, Kuala Lumpur",
   hours:["Mon–Sat, 10 am – 6 pm","Isnin–Sabtu, 10 pagi – 6 petang"],

@@ -1,110 +1,181 @@
-const $ = s => document.querySelector(s);
-const all = s => [...document.querySelectorAll(s)];
-const works = artist.works;
-const pad = v => String(v).padStart(2,"0");
-const wrap = i => (i + works.length) % works.length;
-const source = work => "assets/" + work.file + ".webp";
-const printView = $("#print");
-let active = 0;
-document.title = artist.name + " — Photography";
-$(".artist b").textContent = $("article h2").textContent = artist.name;
-$(".location span").textContent = artist.location;
-function time() {
-  $("time").textContent = new Date().toLocaleTimeString("en-GB",{timeZone:artist.zone});
-}
-time();
-setInterval(time,1000);
-for(const paragraph of artist.bio) {
-  const p = document.createElement("p");
-  p.textContent = paragraph;
-  $("article div").append(p);
+const $ = selector => document.querySelector(selector);
+const collections = artist.collections.filter(item => item.photos.length);
+const number = n => String(n).padStart(2, "0");
+const wrap = (i, total) => (i + total) % total;
+const url = item => "#collection/" + item.slug;
+const count = item => item.photos.length + (item.photos.length === 1 ? " photograph" : " photographs");
+const file = photo => "assets/" + encodeURIComponent(photo.file);
+const reel = $("#reel");
+const viewer = $("#print");
+const info = $("#info");
+let current = 0;
+let frame = 0;
+
+function element(tag, value) {
+  const node = document.createElement(tag);
+  if (value != null) node.textContent = value;
+  return node;
 }
 
-function slide(i, animate=true) {
-  const direction = i > active ? 1 : -1;
-  active = wrap(i);
-  const item = works[active];
-  $(".side.previous img").src = source(works[wrap(active-1)]);
-  $(".side.next img").src = source(works[wrap(active+1)]);
-  for (const img of [$(".frame img"),$("#print img")]) {
-    img.src = source(item);
-    img.alt = item.alt;
-  }
-  const words = item.title.split(" ");
-  const italic = document.createElement("em");
-  italic.textContent = words.pop();
-  $("h1").replaceChildren(words.length ? words.join(" ") + " " : "",italic);
-  $(".type p").textContent = [item.genre,item.place,item.year].join("   /   ");
-  $("#print span").textContent = item.title + "  —  " + item.year;
-  $(".counter b").textContent = pad(active+1);
-  $(".counter small").textContent = pad(works.length);
-  $(".counter i").style.width = (active+1)/works.length*100+"%";
-  if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    for(const node of all("#reel img, .type, #print img")) {
-      node.animate([{opacity:.14,translate:(direction * 30)+"px 0"},{opacity:1,translate:"0 0"}],
-        {duration:520,easing:"cubic-bezier(.18,.66,.25,1)"});
-    }
+function title(node, text) {
+  const split = text.lastIndexOf(" ") + 1;
+  node.replaceChildren(text.slice(0, split), element("em", text.slice(split)));
+}
+
+function cover(image, item) {
+  image.alt = "";
+  image.src = file(item.photos[0]);
+  image.style.objectPosition = item.photos[0].focus || "center";
+}
+
+function showCover(step = 0) {
+  current = wrap(current + step, collections.length);
+  const item = collections[current];
+  cover($(".frame img"), item);
+  $(".frame").href = $("#open").href = url(item);
+  $(".frame").setAttribute("aria-label", "View " + item.title);
+  title($("#reel h1"), item.title);
+  $(".credit").replaceChildren(element("b", item.category), element("span", count(item)));
+  $(".counter b").textContent = number(current + 1);
+  $(".counter small").textContent = number(collections.length);
+  $(".counter i").style.width = 100 * (current + 1) / collections.length + "%";
+  for (const side of document.querySelectorAll(".side")) {
+    const offset = side.classList.contains("next") ? 1 : -1;
+    cover(side.querySelector("img"), collections[wrap(current + offset, collections.length)]);
   }
 }
-function mode(sheet) {
-  $("#index").hidden = !sheet;
-  $("#reel").hidden = sheet;
-  document.body.classList.toggle("sheet",sheet);
-  $("#switch span").textContent = sheet ? "View reel" : "View index";
-  window.scrollTo(0,0);
+
+function buildIndex() {
+  $("#index small").textContent = collections.reduce((n, item) => n + item.photos.length, 0) + " photographs";
+  for (const item of collections) {
+    const card = element("a");
+    card.href = url(item);
+    const picture = element("div");
+    const img = element("img");
+    img.loading = "lazy";
+    cover(img, item);
+    picture.append(img);
+    card.append(picture, element("h2", item.title), element("small", item.category + " / " + count(item)));
+    $(".covers").append(card);
+  }
 }
-works.forEach((item,i) => {
-  const btn = document.createElement("button");
-  const img = new Image();
-  img.src = source(item);
-  img.alt = item.alt;
-  const div = document.createElement("div");
-  div.append(img);
-  const label = document.createElement("small");
-  label.textContent = pad(i+1) + " / " + item.title;
-  btn.append(div,label);
-  btn.onclick = () => {mode(false);slide(i);$(".frame").focus({preventScroll:true})};
-  $("#index").append(btn);
-});
-$("#switch").onclick = () => mode($("#index").hidden);
-$(".artist").onclick = () => {mode(false);slide(0)};
-$("#work").onclick = () => mode($("#index").hidden);
-all(".previous").forEach(b => b.onclick = () => slide(active-1));
-all(".next").forEach(b => b.onclick = () => slide(active+1));
-$(".frame").onclick = () => printView.showModal();
-$("#about").onclick = () => $("#info").showModal();
-$("#contact").onclick = () => {$("#info").showModal();$("textarea").focus()};
-all(".close").forEach(btn => btn.onclick = () => btn.parentElement.close());
-document.addEventListener("keydown",e => {
-  if ($("#info").open || !$("#index").hidden) return;
-  if (e.key==="ArrowLeft") slide(active-1);
-  if (e.key==="ArrowRight") slide(active+1);
-});
-for (const area of [$("#reel"),printView]) {
+
+function showAlbum(item) {
+  $(".rail small").textContent = item.category + " / " + count(item);
+  title($("#album h1"), item.title);
+  $("#album p").textContent = item.intro;
+  $(".photos").replaceChildren();
+  item.photos.forEach((photo, i) => {
+    const button = element("button");
+    const img = element("img");
+    img.alt = photo.alt;
+    img.loading = i < 2 ? "eager" : "lazy";
+    img.src = file(photo);
+    const caption = element("span");
+    caption.append(element("strong", photo.title), element("small", [photo.place, photo.year].filter(Boolean).join(", ")));
+    button.append(img, caption);
+    button.addEventListener("click", () => {
+      frame = i;
+      showPhoto(0);
+      viewer.showModal();
+    });
+    $(".photos").append(button);
+  });
+  const next = collections[wrap(current + 1, collections.length)];
+  $("#forward").href = next === item ? "#collections" : url(next);
+  $("#forward").replaceChildren(element("small", next === item ? "All collections" : "Next collection"),
+    element("em", next === item ? "Index ↗" : next.title + " →"));
+}
+
+function showPhoto(step) {
+  const photos = collections[current].photos;
+  frame = wrap(frame + step, photos.length);
+  const photo = photos[frame];
+  $("#print img").src = file(photo);
+  $("#print img").alt = photo.alt;
+  $("#print span").textContent = number(frame + 1) + " / " + number(photos.length) + "   ·   " +
+    [photo.title, photo.place, photo.year].filter(Boolean).join(", ");
+  for (const button of viewer.querySelectorAll("div button")) button.hidden = photos.length === 1;
+}
+
+function route() {
+  viewer.close();
+  info.close();
+  const match = collections.findIndex(item => url(item) === location.hash);
+  const index = location.hash === "#collections";
+  const featured = match < 0 && !index;
+  document.body.classList.toggle("paper", !featured);
+  reel.hidden = $("footer").hidden = !featured;
+  $("#album").hidden = match < 0;
+  $("#index").hidden = !index;
+  $("#featuredLink").toggleAttribute("data-active", featured);
+  $("#allLink").toggleAttribute("data-active", !featured);
+  if (match >= 0) {
+    current = match;
+    showAlbum(collections[current]);
+  } else if (featured) {
+    showCover();
+  }
+  document.title = (match >= 0 ? collections[current].title : index ? "Collections" : "Photography") + " — " + artist.name;
+  $("main").focus({preventScroll:true});
+  window.scrollTo(0, 0);
+}
+
+function swipe(node, move) {
   let start;
-  area.addEventListener("touchstart",e => start = e.touches[0],{passive:true});
-  area.addEventListener("touchend",e => {
+  node.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  node.addEventListener("touchend", event => {
     if (!start) return;
-    const dx = e.changedTouches[0].clientX-start.clientX;
-    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)) {
-      if (e.cancelable) e.preventDefault();
-      slide(active-Math.sign(dx));
-    }
+    const dx = start.clientX - event.changedTouches[0].clientX;
+    const dy = start.clientY - event.changedTouches[0].clientY;
     start = null;
-  },{passive:false});
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) {
+      if (event.cancelable) event.preventDefault();
+      move(Math.sign(dx));
+    }
+  }, {passive:false});
 }
-$("textarea").oninput = () => {
-  $("form a").hidden = true;
-  $("output").textContent = "";
-};
-$("form").onsubmit = e => {
-  e.preventDefault();
-  const text = $("textarea").value.trim();
-  if (!text) { $("output").textContent="Please enter a project description.";return; }
-  const link = $("form a");
-  link.hidden = !artist.email;
-  link.href = "mailto:"+artist.email+"?subject=Photography%20commission&body="+encodeURIComponent(text);
-  $("output").textContent = artist.email ? "Your draft is ready." : "Demo only. No message was sent.\n\n"+text;
-  $("output").scrollIntoView({block:"nearest"});
-};
-slide(0,false);
+
+$(".artist b").textContent = $("#name").textContent = artist.name;
+$(".location span").textContent = artist.location;
+const clock = new Intl.DateTimeFormat("en-GB", {timeZone:artist.zone, hour:"2-digit", minute:"2-digit"});
+function time() { $("time").textContent = clock.format(new Date()); }
+time();
+setInterval(time, 10000);
+for (const paragraph of artist.bio) $("#info article div").append(element("p", paragraph));
+if (artist.email) {
+  const email = element("a", artist.email);
+  email.href = "mailto:" + artist.email;
+  $("#info article").append(email);
+}
+$("#about").onclick = () => info.showModal();
+for (const dialog of [info, viewer]) {
+  dialog.querySelector(".close").onclick = () => dialog.close();
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+}
+for (const btn of document.querySelectorAll(".previous, .next")) {
+  const move = btn.closest("#print") ? showPhoto : showCover;
+  btn.onclick = () => move(btn.classList.contains("next") ? 1 : -1);
+  if (move === showCover && collections.length < 2) btn.hidden = true;
+}
+document.addEventListener("keydown", event => {
+  if (info.open || event.altKey || event.metaKey || event.ctrlKey) return;
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!step || event.repeat) return;
+  if (viewer.open) showPhoto(step);
+  else if (!reel.hidden) showCover(step);
+});
+swipe(reel, showCover);
+swipe(viewer, showPhoto);
+if (collections.length) {
+  buildIndex();
+  route();
+  window.addEventListener("hashchange", route);
+} else {
+  $("main").replaceChildren(element("p", "No collections published yet."));
+  $("footer").hidden = true;
+}

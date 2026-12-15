@@ -1,21 +1,34 @@
-# BUS-07 | Photographer portfolio
+# Photographer portfolio
 
-Extract the ZIP into a new folder, then open `index.html` in a modern browser with JavaScript enabled. No package installation or build step is required. The fonts, scripts and images are local.
+Open `index.html` in a modern browser. All fonts, scripts and photographs are local. No build step is required.
 
-## Make a client copy
+## Add a photoshoot
 
-Keep an untouched master folder. Duplicate it for each client. Edit `config.js` in a text editor, preserve the punctuation and quotes, save as UTF-8 and refresh the page. If content disappears, check the browser console for a missing comma or quote. The business, content, prices and imagery are examples. Replace the AI-generated demo visuals and example data with approved client material before publishing.
+1. Copy the photographs you have permission to publish into `assets/`. WebP and JPEG files work well.
+2. In `config.js`, edit the photographer’s name, location, time zone and biography. Leave `email` blank to hide the email link in About.
+3. Copy a complete entry in the `collections` list. Separate entries with a comma. Give the new shoot a short title, a category, an introduction and a unique `slug` using lowercase letters, digits and hyphens.
+4. List the photos in display order. Use exact filenames including extensions. The first photo becomes the cover. Set its optional `focus` to control how it crops on narrow screens. The photo viewer always shows the entire image.
+5. Save, refresh the page and check the collection on desktop and mobile. Empty collections stay hidden.
 
-## Curate the reel
+A sample entry for the collections list follows.
 
-This portfolio is in English. Edit `artist` in `config.js` to set your display name, city, time zone, bio and public email. The clock uses a time zone such as Asia/Kuala_Lumpur. Leave the email empty for a private preview. Contact opens a draft in the visitor’s email app after review. Nothing is sent automatically or saved to a server.
+```js
+{
+  slug: "garden-portraits",
+  title: "Garden Portraits",
+  category: "Portraits",
+  intro: "An afternoon among the orchids in Penang.",
+  photos: [
+    { file: "garden-01.webp", title: "By the Gate", place: "Penang", year: "2026", focus: "60% center", alt: "A woman in a blue dress beside a garden gate." },
+    { file: "garden-02.jpg", title: "Shade", place: "Penang", year: "2026", alt: "A portrait under a canopy of leaves." }
+  ]
+}
+```
 
-Replace the demo work with photographs you own or can display. Add WebP images to `assets` and put them in exhibition order in `works`. For `assets/portrait.webp`, use `file:"portrait"`. Use at least three entries. Each entry supplies the artwork title, genre, place, year and a useful alt description. Keep titles short. The layout italicises the final word. A horizontal 3:2 frame of around 1600 pixels wide works well.
+## Share the portfolio
 
-The reel crops photos to fit different screens. Select the central image to see the complete frame. Adjust `.frame img` in `styles.css` if the phone crop needs to move. Test the adjacent photographs, arrow keys, phone swipe, index grid and full-size view. Escape closes dialogs. Reduced motion follows the viewer’s system setting. The sequence and contact logic live in `reel.js`.
+Publish `index.html`, `config.js`, `reel.js`, `styles.css` and the entire `assets/` folder together. Keep the font licences in `assets/` with the bundled fonts. Publish again after changing the collections or images.
 
-## Publish
+Open **Collections**, select a shoot and copy the page address to share it. The example above ends in `#collection/garden-portraits`. Keep the slug unchanged so shared links keep working. All published collections and files are public.
 
-Upload the HTML, CSS and JavaScript files and the entire `assets` folder together to a static host. Keep all filenames and their case unchanged. Everything in the public directory is visible to visitors. Never place passwords or private records here. Contact links need a suitable app or network connection.
-
-The bundled fonts are distributed under the SIL Open Font License. Keep all font licence files under `assets` with your copy.
+Visitors can select any photograph to view it, use the arrow keys or swipe to move between frames, and press Escape to return to the collection.

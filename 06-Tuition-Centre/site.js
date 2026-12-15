@@ -64,6 +64,7 @@ function trial(level,subject,weekday,time){
   refresh();
   form.onsubmit=e=>{
     e.preventDefault();
+    if(site.classroomDemo)return school.trialRequest(+selectedYear.value,+slot.value);
     const message=tr("Hi, may I request a free trial at ","Hai, boleh saya mohon kelas percubaan percuma di ")+site.name+"?\n"+
       year(selectedYear.value)+" · "+slot.selectedOptions[0].text;
     draft.replaceChildren(make("div",message,"draft"),channels(message),

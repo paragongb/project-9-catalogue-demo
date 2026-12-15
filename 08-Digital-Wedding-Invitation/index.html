@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Walimatulurus</title>
+  <meta name="description" content="Walimatulurus">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="invitation.js"></script>
+</head>
+<body>
+<header>
+  <button id="lang">EN</button>
+  <button id="music" aria-pressed="false">♫</button>
+</header>
+<main>
+  <section id="cover">
+    <div class="paper">
+      <div class="monogram" aria-hidden="true"><span></span><i></i><span></span></div>
+      <p class="label" data-ms="Walimatulurus" data-en="The wedding of"></p>
+      <h1><span></span><em>&amp;</em><span></span></h1>
+      <div class="ornament" aria-hidden="true">❧</div>
+      <time></time>
+      <p id="city"></p>
+      <p id="guest" hidden></p>
+      <button id="open" class="primary" aria-controls="letter" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></svg>
+        <span data-ms="Buka jemputan" data-en="Open invitation"></span>
+      </button>
+    </div>
+  </section>
+  <div id="letter" hidden>
+    <section id="invite" tabindex="-1">
+      <p class="label" data-ms="Dengan iringan doa" data-en="Together with our families"></p>
+      <h2 id="families"></h2>
+      <p id="message"></p>
+      <div id="fullnames"></div>
+      <div id="clock" aria-label="Countdown"></div>
+    </section>
+    <section id="when">
+      <p class="label" data-ms="Tarikh & tempat" data-en="Time & place"></p>
+      <h2 id="place"></h2>
+      <p id="address"></p>
+      <p id="date"></p>
+      <div class="links">
+        <a id="calendar" download="wedding.ics" data-ms="Simpan tarikh" data-en="Add to calendar"></a>
+        <a id="maps" target="_blank" rel="noopener">Google Maps ↗</a>
+        <a id="waze" target="_blank" rel="noopener">Waze ↗</a>
+      </div>
+      <p class="label" data-ms="Atur cara" data-en="Programme"></p><ol></ol>
+    </section>
+    <section id="reply">
+      <p class="label">RSVP</p>
+      <h2 data-ms="Sahkan kehadiran" data-en="Will you join us?"></h2>
+      <form>
+        <label><span data-ms="Nama" data-en="Your name"></span><input id="name" autocomplete="name" required pattern=".*\S.*" maxlength="70"></label>
+        <label><span data-ms="Kehadiran" data-en="Attendance"></span><select id="answer">
+          <option value="yes" data-ms="Ya, saya akan hadir" data-en="Yes, I’ll be there"></option>
+          <option value="no" data-ms="Maaf, tidak dapat hadir" data-en="Sorry, I can’t attend"></option>
+        </select></label>
+        <label id="party"><span data-ms="Bilangan termasuk anda" data-en="Guests including you"></span><select id="count"></select></label>
+        <label><span data-ms="Ucapan (pilihan)" data-en="A wish for the couple (optional)"></span><textarea id="wish" maxlength="320" rows="3"></textarea></label>
+        <button class="primary" data-ms="Semak jawapan" data-en="Review RSVP"></button>
+        <output hidden></output>
+      </form>
+    </section>
+    <nav><a href="#cover" data-ms="Kad" data-en="Cover"></a><a href="#when" data-ms="Lokasi" data-en="Venue"></a><a href="#reply">RSVP</a></nav>
+  </div>
+</main>
+</body>
+</html>

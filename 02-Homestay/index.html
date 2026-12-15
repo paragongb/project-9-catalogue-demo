@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private villa</title>
+  <meta name="description" content="">
+  <link rel="icon" href="assets/palm.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="reservations.css">
+  <script defer src="config.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="booking.js"></script>
+  <script defer src="reservations.js"></script>
+</head>
+<body>
+  <noscript>Please enable JavaScript to view the villa and estimate a stay.</noscript>
+  <div id="switcher" hidden></div>
+  <main id="property">
+    <section id="home">
+      <div class="slides"></div>
+      <header class="wrap">
+        <a class="brand" href="#home"><img alt=""><span data-field="name"></span></a>
+        <nav id="links">
+          <a href="#room-types" data-t="roomTypes"></a>
+          <a href="#villa" data-t="villa"></a>
+          <a href="#gallery" data-t="gallery"></a>
+          <a href="#amenities" data-t="amenities"></a>
+          <a href="#location" data-t="location"></a>
+          <a href="#faq" data-t="faq"></a>
+        </nav>
+        <div class="tools">
+          <button id="lang"><i data-i="globe"></i><span></span></button>
+          <button class="pill cream" data-book><span data-t="book"></span><i data-i="out"></i></button>
+          <button id="menu" data-i="menu" aria-controls="links" aria-expanded="false" aria-label="Menu"></button>
+        </div>
+      </header>
+
+      <div class="wrap hero">
+        <div class="intro">
+          <div class="place"><i data-i="pin"></i><span data-field="location"></span></div>
+          <h1 data-field="name"></h1>
+          <p data-field="tagline"></p>
+          <div class="facts">
+            <span><i data-i="guests"></i><span id="capacity"></span></span>
+            <span><i data-i="bed"></i><span id="rooms"></span></span>
+            <span><i data-i="bath"></i><span id="baths"></span></span>
+          </div>
+        </div>
+        <div class="hero-foot">
+          <button class="photos" data-open><i data-i="grid"></i><span data-t="photos"></span></button>
+          <div class="pager">
+            <div class="count"><strong></strong><span></span><small></small></div>
+            <button class="round" data-step="-1" data-i="left"></button>
+            <button class="round" data-step="1" data-i="right"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap ratebar" id="rates" aria-label="Rates">
+      <div class="price"><span data-t="from"></span><div><b></b><span data-t="night"></span></div></div>
+      <button id="arrival" class="field"><i data-i="calendar"></i><span data-t="arrival"></span><strong></strong></button>
+      <button id="departure" class="field"><i data-i="calendar"></i><span data-t="departure"></span><strong></strong></button>
+      <label class="field"><i data-i="guests"></i><span data-t="guests"></span><select id="guests"></select><i data-i="down"></i></label>
+      <button class="pill" id="estimate"><span data-t="rates"></span><i data-i="right"></i></button>
+    </section>
+
+    <section id="room-types" class="wrap">
+      <p class="kicker" data-t="roomTypes"></p>
+      <div class="room-head">
+        <h2 data-t="roomAvailability"></h2>
+        <button class="secondary" id="room-dates"></button>
+      </div>
+      <p class="subtle" data-t="shared"></p>
+      <p class="subtle" data-t="stayTotal"></p>
+      <div class="room-list" aria-live="polite"></div>
+    </section>
+    <section class="wrap split block" id="villa">
+      <div>
+        <p class="kicker" data-t="villa"></p>
+        <h2 data-field="heading"></h2>
+        <p data-field="description"></p><p data-field="sleeping"></p>
+        <div class="times">
+          <div><b data-t="arrival"></b><span data-field="arrival"></span></div>
+          <div><b data-t="departure"></b><span data-field="departure"></span></div>
+        </div>
+      </div>
+      <button class="cover" data-open><img alt="" loading="lazy"></button>
+    </section>
+
+    <section id="gallery" class="wrap block">
+      <p class="kicker" data-t="gallery"></p>
+      <h2 data-t="look"></h2>
+      <div class="grid"></div>
+    </section>
+
+    <section id="amenities" class="wrap block">
+      <p class="kicker" data-t="amenities"></p>
+      <h2 data-t="included"></h2>
+      <ul></ul>
+    </section>
+
+    <section id="location">
+      <div class="wrap split block">
+        <img alt="" loading="lazy">
+        <div>
+          <p class="kicker" data-t="location"></p>
+          <h2 data-field="location"></h2>
+          <p data-field="directions"></p>
+          <a class="pill" target="_blank" rel="noopener noreferrer"><span data-t="maps"></span><i data-i="out"></i></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap split block" id="faq">
+      <div><p class="kicker" data-t="faq"></p><h2 data-t="before"></h2></div>
+      <div class="questions"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#home"><img alt=""><span data-field="name"></span></a>
+      <a class="top" href="#home"><span data-t="back"></span><i data-i="up"></i></a>
+      <button class="pill cream" data-book><span data-t="book"></span><i data-i="out"></i></button>
+    </div>
+  </footer>
+  <main id="desk" hidden></main>
+
+  <dialog id="viewer" aria-labelledby="caption">
+    <button class="round close" data-i="close" autofocus></button>
+    <img alt="">
+    <div><button class="round" data-step="-1" data-i="left"></button>
+      <p id="caption" aria-live="polite"></p>
+      <button class="round" data-step="1" data-i="right"></button></div>
+  </dialog>
+  <dialog id="planner" aria-labelledby="plan-title">
+    <button class="round close" data-i="close"></button>
+    <p class="kicker" data-field="name"></p>
+    <h2 id="plan-title" aria-live="polite"></h2>
+    <div id="steps" hidden></div>
+    <div id="dates">
+      <label class="room-filter"><span data-t="roomType"></span><select id="room-filter"></select></label>
+      <div class="month"><button class="round" id="prev" data-i="left"></button>
+        <b aria-live="polite"></b><button class="round" id="next" data-i="right"></button></div>
+      <div class="days"></div>
+      <p class="hint"></p>
+      <button id="suggest" class="pill" hidden></button>
+      <button class="text-btn" id="clear" data-t="clear"></button>
+    </div>
+    <div id="compare" hidden>
+      <div class="room-head">
+        <button id="compare-dates" class="text-btn"></button>
+        <select id="compare-guests"></select>
+      </div>
+      <p class="subtle" data-t="stayTotal"></p>
+      <div class="room-list" aria-live="polite"></div>
+      <p class="subtle" data-t="shared"></p>
+    </div>
+    <div id="summary" hidden>
+      <button id="change-room" class="text-btn"></button>
+      <div class="chosen"></div>
+      <label><span data-t="guests"></span><select id="party"></select></label>
+      <div class="bill"></div>
+      <p class="notice"></p>
+      <div class="send"></div>
+      <button class="text-btn" id="edit" data-t="edit"></button>
+    </div>
+    <div id="request" hidden></div>
+  </dialog>
+  <dialog id="confirm-action" aria-labelledby="confirm-title">
+    <button class="round close" data-i="close"></button>
+    <h2 id="confirm-title"></h2>
+    <p></p>
+    <div class="actions"><button class="pill"></button><button class="secondary"></button></div>
+  </dialog>
+</body>
+</html>

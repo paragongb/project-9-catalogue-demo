@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photography</title><link rel="stylesheet" href="styles.css">
+<script defer src="config.js"></script><script defer src="reel.js"></script>
+</head>
+<body>
+<header>
+  <button class="artist"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0v40M0 20h40M6 6l28 28M34 6 6 34M2 12l36 16M2 28l36-16M12 2l16 36M12 38 28 2"/></svg><b></b></button>
+  <div class="location"><span></span> <time></time></div>
+  <nav><button id="work">Work</button><button id="about">About</button><button id="contact">Contact ↗</button></nav>
+</header>
+<main>
+  <section id="reel" aria-label="Selected photographs">
+    <button class="side previous" aria-label="Previous photograph"><img alt=""></button>
+    <button class="frame" aria-label="View full photograph"><img alt=""><span class="expand" aria-hidden="true">⤢</span></button>
+    <button class="side next" aria-label="Next photograph"><img alt=""></button>
+    <div class="type" aria-live="polite"><h1></h1><p></p></div>
+  </section>
+  <section id="index" hidden aria-label="Photo index"></section>
+</main>
+<footer>
+  <button id="switch"><i></i><span>View index</span></button>
+  <div class="counter"><b></b><span><i></i></span><small></small></div>
+  <div class="arrows"><button class="previous" aria-label="Previous photograph">←</button><button class="next" aria-label="Next photograph">→</button></div>
+</footer>
+<dialog id="print"><button class="close" aria-label="Close">×</button><img alt="">
+  <div><button class="previous" aria-label="Previous photograph">←</button><span></span><button class="next" aria-label="Next photograph">→</button></div></dialog>
+<dialog id="info"><button class="close" aria-label="Close">×</button>
+  <article><small>About the photographer</small><h2></h2><div></div></article>
+  <form><label>What's on your mind?<textarea required maxlength="800" rows="4" placeholder="Project, dates and location"></textarea></label>
+  <button>Prepare enquiry ↗</button><output></output><a hidden>Open email app ↗</a></form>
+</dialog>
+</body></html>

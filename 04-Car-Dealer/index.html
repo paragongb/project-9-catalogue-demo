@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showroom</title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="utilities.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="./index.html" class="wordmark">
+    <svg viewBox="0 0 55 36" aria-hidden="true"><path fill="currentColor" d="M0 2h11l14 22L40 2h12L29 35h-8zm18 0h15l-8 12z"/></svg>
+    <strong data-key="name"></strong></a>
+  <nav><button id="stock" data-en="Inventory" data-ms="Inventori"></button>
+    <button id="saved"><span data-en="Saved" data-ms="Simpanan"></span> <b></b></button>
+    <button data-contact data-en="Showroom" data-ms="Bilik pameran"></button></nav>
+  <div class="tools"><button id="language"></button><button class="btn" data-contact data-en="Contact sales ↗" data-ms="Hubungi kami ↗"></button></div>
+</div></header>
+<main class="wrap">
+  <div class="title"><h1></h1><span class="result" aria-live="polite"></span>
+    <label class="sort"><span data-en="Sort by" data-ms="Susun"></span><select id="order"></select></label></div>
+  <div class="content">
+    <aside>
+      <div class="filters"><button id="toggle" aria-expanded="true" aria-controls="controls">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h5m5 0h10M2 17h10m5 0h5M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg>
+        <span data-en="Filters" data-ms="Penapis"></span><i></i></button>
+        <button id="reset" data-en="Reset all" data-ms="Tetapkan semula"></button>
+      </div>
+      <div id="controls">
+        <input type="search" aria-label="Search inventory" id="query">
+        <label><span data-en="Make" data-ms="Jenama"></span><select id="make"></select></label>
+        <label><span data-en="Body type" data-ms="Jenis badan"></span><select id="body"></select></label>
+        <label><span data-en="Maximum price" data-ms="Harga maksimum"></span><output></output>
+          <input type="range" min="0" step="1000" id="max"></label>
+        <label><span data-en="Mileage" data-ms="Perbatuan"></span><select id="km"></select></label>
+      </div>
+    </aside>
+    <section id="inventory" aria-label="Vehicles"></section>
+  </div>
+</main>
+<footer class="wrap"><b data-key="name"></b><span data-key="address"></span><button data-contact data-en="Visit showroom ↗" data-ms="Lawati kami ↗"></button></footer>
+<dialog aria-labelledby="heading">
+  <button class="close" aria-label="Close">×</button>
+  <div id="content"></div>
+</dialog>
+</body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tuition centre</title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="utilities.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a href="#home" class="brand"><svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 2l7 14 16 2-12 12 3 16-14-8-14 8 3-16L2 18l16-2Z" fill="#ffbd24"/><path d="M21 21v3m8-3v3m-9 4q5 6 10 0" fill="none"/></svg><span data-key="name"></span></a>
+  <nav><a href="#subjects" data-en="Subjects" data-ms="Subjek"></a><a href="#classes" data-en="Timetable" data-ms="Jadual"></a><a href="#faq" data-en="FAQs" data-ms="Soalan lazim"></a></nav>
+  <div class="tools"><button id="language"></button><button class="btn" data-trial data-en="Book a free trial" data-ms="Cuba percuma"></button></div>
+</header>
+<main id="home">
+  <section class="wrap intro">
+    <div>
+      <p class="tag"><span>✳</span> <span data-key="description"></span></p>
+      <h1><span data-key="headline"></span><br><em data-key="second"></em></h1>
+      <p class="lead" data-key="welcome"></p>
+      <div class="actions"><a class="btn" href="#classes"><span data-en="Find a class" data-ms="Cari kelas"></span> <span>→</span></a>
+      <a class="link" href="#subjects" data-en="Explore subjects" data-ms="Lihat subjek"></a></div>
+    </div>
+    <div id="drawing"></div>
+  </section>
+  <section class="ribbon"><div class="wrap" id="facts"></div></section>
+  <section id="subjects" class="wrap block">
+    <h2 data-en="What will we learn?" data-ms="Apa yang kita pelajari?"></h2>
+    <div class="subjects"></div>
+  </section>
+  <section id="classes" class="block">
+    <div class="wrap">
+      <h2 data-en="Find your class" data-ms="Cari kelas anda"></h2>
+      <div class="controls"><label><span data-en="School year" data-ms="Tahun"></span><select id="year"></select></label><label><span data-en="Subject" data-ms="Subjek"></span><select id="subject"></select></label></div>
+      <div id="rows" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="wrap block" id="faq"><h2 data-en="Parents often ask…" data-ms="Soalan ibu bapa…"></h2><div></div></section>
+</main>
+<footer><div class="wrap"><b data-key="name"></b><span data-key="address"></span><button data-contact data-en="Contact us ↗" data-ms="Hubungi kami ↗"></button></div></footer>
+<dialog aria-labelledby="heading">
+  <button class="close" aria-label="Close">×</button>
+  <div id="content"></div>
+</dialog>
+</body></html>

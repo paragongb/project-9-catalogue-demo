@@ -1,0 +1,30 @@
+@font-face{font-family:DM;src:url(assets/dm-sans.woff2);font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body,h1,h2,h3,p{margin:0}
+body{font:16px/1.5 DM,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+button,input,select,textarea,a{font:inherit;color:inherit}
+button,a,select{cursor:pointer}
+button,a{border:0;padding:0;background:none;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+button:hover,a:hover{opacity:.85}
+:focus-visible{outline:3px solid #ff9831;outline-offset:3px}
+img,svg{display:block}
+img{width:100%}
+input,select,textarea{min-width:0;width:100%;border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);padding:11px}
+label{display:block;font-size:14px;font-weight:650}
+label input,label select,label textarea{display:block;margin-top:6px;font-weight:450;font-size:16px}
+dialog{width:min(520px,92vw);max-width:none;max-height:92dvh;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:32px;border-radius:var(--radius);overscroll-behavior:contain}
+dialog::backdrop{background:#0a1023b5;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;top:12px;right:14px;font-size:26px;width:38px;height:38px;line-height:1;z-index:1;background:var(--paper);border-radius:50%}
+dialog h2{font-size:28px;line-height:1.2;letter-spacing:-.04em;margin:0 24px 16px 0}
+dialog label{margin:12px 0}
+dialog p{margin:16px 0;white-space:pre-line}
+.draft{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.channels{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.channels small{opacity:.84}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:13px 22px;border-radius:var(--radius);background:var(--accent);color:var(--text);font-weight:700}
+.btn:hover{transform:translateY(-2px);opacity:.95}
+@media(max-width:550px){dialog{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

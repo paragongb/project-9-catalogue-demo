@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car rental</title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="rental.css">
+  <script defer src="config.js"></script>
+  <script defer src="utilities.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="rental.js"></script>
+</head>
+<body>
+<div id="demo-bar" hidden></div>
+<div id="storefront">
+<header class="wrap">
+  <a class="logo" href="#ride"><i></i><span data-key="name"></span></a>
+  <nav><a href="#fleet" data-en="Our fleet" data-ms="Kereta kami"></a>
+  <button id="how" data-en="How it works" data-ms="Cara sewa"></button>
+  <button data-contact data-en="Locations" data-ms="Lokasi"></button></nav>
+  <div><button id="language"></button><button class="btn" data-contact data-en="Contact us ↗" data-ms="Hubungi ↗"></button></div>
+</header>
+<main>
+<section id="ride"><div class="wrap hero">
+  <div class="booking">
+    <p class="eyebrow"><i></i><span data-key="description"></span></p>
+    <h1><span data-key="headline"></span><br><em data-key="second"></em></h1>
+    <form>
+      <label><span data-en="Pick-up & return location" data-ms="Lokasi ambil dan pulang"></span>
+        <select id="branch"></select></label>
+      <label><span data-en="Pick-up date" data-ms="Tarikh ambil"></span><input type="date" id="start" required></label>
+      <label><span data-en="Return date" data-ms="Tarikh pulang"></span><input type="date" id="end" required></label>
+      <button class="btn"><span data-en="Get rental quote" data-ms="Kira harga sewa"></span><span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+  <div class="spotlight">
+    <div class="model" aria-live="polite"><small></small><h2></h2></div>
+    <div id="car-status" hidden></div>
+    <div class="car"></div>
+    <div class="strip"><button id="prev">←</button><div class="spec"></div><button id="next">→</button></div>
+    <div class="dots"></div>
+  </div>
+</div></section>
+<section class="wrap" id="fleet">
+  <div class="heading"><h2 data-en="Choose your car" data-ms="Pilih kereta anda"></h2>
+    <select id="filter" aria-label="Seats"></select></div>
+  <div id="criteria" hidden></div>
+  <div class="list"></div>
+</section>
+</main>
+<footer class="wrap"><b data-key="name"></b><button id="terms" data-en="Rental terms" data-ms="Terma sewa"></button>
+<button data-contact data-en="Locations & contact ↗" data-ms="Lokasi & hubungan ↗"></button></footer>
+</div>
+<main id="office" hidden></main>
+<dialog aria-labelledby="heading">
+  <button class="close" aria-label="Close">×</button>
+  <div id="content"></div>
+</dialog>
+</body></html>

@@ -1,0 +1,80 @@
+@font-face{font-family:Script;src:url(assets/script.woff2)}
+@font-face{font-family:News;src:url(assets/newsreader.woff2)}
+@font-face{font-family:News;src:url(assets/italic.woff2);font-style:italic}
+@font-face{font-family:DM;src:url(assets/dm-sans.woff2)}
+:root{--rose:#773746;--sage:#424b35;--gold:#9e713f;--paper:#fff9ef}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;text-align:center;background:var(--paper);color:var(--sage);font:400 21px/1.5 News,Georgia,serif}
+p,h1,h2,ol{margin:0}
+a,button{cursor:pointer;color:inherit;text-decoration:none}
+button{border:0;background:none;padding:0;font:inherit}
+:focus-visible{outline:3px solid #927344;outline-offset:4px}
+header{position:fixed;top:22px;right:24px;display:flex;gap:9px;z-index:5}
+header button{border-radius:50%;width:42px;height:42px;font:600 14px DM;background:#fffbf3f2;border:1px solid #b69c7780;color:var(--rose)}
+#music{font-size:20px}
+#music[aria-pressed=true]{background:var(--rose);color:white}
+#cover{min-height:100svh;display:grid;place-items:center;background:#fff4df url(assets/garden.webp) center/100% 100% no-repeat;padding:8vh 0 14vh}
+.paper{width:min(76%,1060px);display:flex;flex-direction:column;align-items:center;animation:reveal 1.2s both}
+@keyframes reveal{from{opacity:0;translate:0 12px}}
+.monogram{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--gold);font:italic 400 33px News;border:1px solid #a17c4b98;border-radius:50%;width:76px;height:88px;outline:1px solid #a17c4b73;outline-offset:4px;margin-bottom:clamp(26px,4svh,60px)}
+.monogram i{height:39px;border-left:1px solid;transform:rotate(23deg)}
+.monogram span:first-child{transform:translateY(-6px)}.monogram span:last-child{transform:translateY(9px)}
+.label,time{font:550 13px/1.6 DM,sans-serif;text-transform:uppercase;letter-spacing:.33em}
+h1{font:400 min(10.2vw,16.5svh)/1.2 Script,cursive;color:var(--rose);display:flex;align-items:baseline;justify-content:center;gap:.18em;margin:.11em 0 0}
+h1 em{font:italic 340 .45em News,Georgia;color:var(--gold);transform:translateY(-.08em)}
+.ornament{font:32px Georgia;color:var(--gold);display:flex;align-items:center;gap:13px;margin:-4px 0 18px}
+.ornament::before,.ornament::after{content:"";width:82px;height:1px;background:#ab8d62a6}
+time{letter-spacing:.23em;font-size:clamp(14px,1.25vw,20px)}
+#city{font-style:italic;margin-top:7px;font-size:clamp(20px,1.7vw,30px)}
+#guest{font:500 15px DM;margin-top:12px;overflow-wrap:anywhere;max-width:90%}
+.primary{display:inline-flex;align-items:center;gap:12px;padding:16px 29px;color:#fffaf2;background:var(--rose);font:500 16px DM;border-radius:60px;transition:background .25s,transform .25s}
+.primary:hover{background:#572231;transform:translateY(-2px)}
+#open{margin-top:clamp(22px,4svh,48px);box-shadow:0 5px 18px #46251f26}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.4}
+#letter section{padding:105px 6%;animation:reveal .6s both}
+#invite:focus{outline:none}
+h2{font-size:clamp(34px,4vw,54px);color:var(--rose);font-weight:430;line-height:1.15;letter-spacing:-.03em;margin:27px auto}
+#families{font-size:clamp(26px,3vw,38px);white-space:pre-line}
+#message{max-width:475px;margin:auto}
+#fullnames{font:italic 450 clamp(29px,3.7vw,47px)/1.28 News;white-space:pre-line;color:var(--rose);margin:40px auto}
+#clock{display:flex;justify-content:center;gap:clamp(16px,4vw,75px)}
+#clock b{font:400 clamp(30px,5vw,60px) News;display:block;color:var(--rose)}
+#clock span{font:12px DM;text-transform:uppercase;letter-spacing:.12em}
+#when{background:var(--sage);color:#fff8ea}
+#when h2{color:inherit;margin-bottom:8px}
+#date{margin-top:12px}
+.links,nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;font:15px DM}
+.links{margin:34px 0 70px}
+.links a{padding:10px 18px;border-radius:40px;border:1px solid #faf7ee8c}
+.links a:hover{background:var(--paper);color:var(--sage)}
+ol,form{max-width:455px;margin:25px auto 0}
+li{display:flex;gap:20px;justify-content:space-between;text-align:right;padding:14px 0;border-bottom:1px solid #fff5}
+li span{font-variant-numeric:tabular-nums;white-space:nowrap}
+form{text-align:left;font:15px/1.5 DM}
+label{display:block;font-weight:550;margin:17px 0}
+input,select,textarea{display:block;width:100%;font:400 16px DM;color:inherit;border:1px solid #96816988;background:#fffdfa;border-radius:8px;margin-top:6px;padding:12px}
+form button{width:100%;justify-content:center}
+output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #a5957a66;padding:18px;margin:18px 0 40px;background:#fffdf7;scroll-margin-bottom:100px}
+output a{display:inline-block;font-weight:650;color:var(--rose);text-decoration:underline;margin:14px 15px 0 0}
+nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);color:var(--rose);background:var(--paper);border:1px solid #80634447;border-radius:50px;padding:12px 28px;gap:28px;box-shadow:0 5px 15px #39222219;flex-wrap:nowrap}
+body:has(#cover.opening) nav{visibility:hidden}
+@media(max-aspect-ratio:1/1){
+ #cover{background-image:url(assets/mobile.webp);padding:14svh 0 19svh}
+ .paper{width:94%}
+ h1{font-size:min(19vw,10svh);line-height:1.1;flex-direction:column;align-items:center;gap:0;margin:.28em 0 .1em}
+ h1 em{font-size:.4em;margin:.15em 0}
+ .monogram{width:51px;height:59px;font-size:23px;margin-bottom:26px}
+ .monogram i{height:25px}
+ .ornament{font-size:25px;margin:0 0 12px}
+ time{letter-spacing:.14em;font-size:13px}
+ .label{font-size:12px;letter-spacing:.23em}
+ #open{margin-top:19px;padding:13px 22px;font-size:15px}
+ header{top:12px;right:12px}
+ header button{width:37px;height:37px}
+ #letter section{padding:80px 7%}
+ .links{gap:8px;font-size:14px}
+}
+@media(max-height:650px) and (orientation:landscape){.monogram{display:none}#cover{padding:38px 0 60px}.ornament{margin:0}.primary{padding:10px 22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

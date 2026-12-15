@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cleaning service</title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="utilities.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header class="wrap">
+  <a class="logo" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M20 3Q24 22 42 24Q24 28 20 46Q16 28 0 24Q16 21 20 3Z"/><path fill="#996dff" d="M38 0Q39 9 48 10Q39 12 38 20Q36 12 28 10Q36 8 38 0Z"/><path d="M15 24v2m10-2v2m-8 3q3 3 6 0" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/></svg><span data-key="name"></span></a>
+  <nav id="nav">
+    <a href="#services" data-en="Services" data-ms="Servis"></a>
+    <a href="#results" data-en="Before & after" data-ms="Sebelum & selepas"></a>
+    <a href="#areas" data-en="Our areas" data-ms="Kawasan"></a>
+    <a href="#faq" data-en="FAQs" data-ms="Soalan lazim"></a>
+  </nav>
+  <div class="tools">
+    <button id="language"></button>
+    <button class="btn" data-book data-en="Book a clean" data-ms="Tempah"></button>
+    <button id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <div class="wrap hero">
+      <div>
+        <p class="location"><i data-icon="pin"></i><span data-key="description"></span></p>
+        <h1><span data-key="title"></span><br><em data-key="subtitle"></em></h1>
+        <p class="lead" data-key="intro"></p>
+        <div class="actions">
+          <button class="btn" data-book><span data-en="Get instant quote" data-ms="Kira harga"></span><i data-icon="arrow"></i></button>
+          <a href="#services" class="link"><span data-en="Our services" data-ms="Servis kami"></span><i data-icon="down"></i></a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img alt="" fetchpriority="high">
+        <svg class="flashes" viewBox="0 0 120 130" aria-hidden="true"><path d="M40 33Q45 70 78 77Q45 81 40 120Q34 81 3 77Q34 70 40 33Z"/><path fill="#ffda69" d="M90 5Q94 31 115 35Q94 39 90 66Q85 39 64 35Q85 31 90 5Z"/></svg>
+        <button class="seal" data-book>
+          <span data-en="From" data-ms="Dari"></span><b></b><span data-en="per visit" data-ms="setiap sesi"></span>
+        </button>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="white" d="M0 18Q350 90 740 36T1440 35V70H0Z"/></svg>
+  </section>
+  <div class="wrap benefits"></div>
+  <section id="services" class="wrap block">
+    <h2 data-en="Choose your clean" data-ms="Pilih jenis cucian"></h2>
+    <div class="packages"></div>
+  </section>
+  <section id="results">
+    <div class="wrap block comparison">
+      <div class="slider">
+        <img class="after" alt="" loading="lazy"><img class="before" alt="" loading="lazy">
+        <span data-en="Before" data-ms="Sebelum"></span><span data-en="After" data-ms="Selepas"></span>
+        <div class="divider"><b>↔</b></div>
+        <input type="range" min="0" max="100" value="50" id="reveal">
+      </div>
+      <div>
+        <p class="location" data-en="Before & after" data-ms="Sebelum & selepas"></p>
+        <h2 data-en="A fresh start for your space." data-ms="Ruang kemas, suasana segar."></h2>
+        <p data-en="Slide the handle to compare the room before and after a tidy-up." data-ms="Gerakkan peluncur untuk membandingkan ruang sebelum dan selepas dikemas."></p>
+        <button class="btn" data-book data-en="Plan my clean →" data-ms="Rancang cucian →"></button>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block support">
+    <div id="areas">
+      <h2 data-en="Where we clean" data-ms="Kawasan servis"></h2>
+      <ul></ul><p data-key="hours"></p>
+      <button data-contact class="link" data-en="Contact the team ↗" data-ms="Hubungi kami ↗"></button>
+    </div>
+    <div id="faq"><h2 data-en="Common questions" data-ms="Soalan lazim"></h2><div></div></div>
+  </section>
+</main>
+<footer><div class="wrap"><b data-key="name"></b><span data-key="address"></span><a href="#home" data-en="Back to top ↑" data-ms="Ke atas ↑"></a></div></footer>
+<dialog aria-labelledby="heading">
+  <button class="close" aria-label="Close">×</button>
+  <div id="content"></div>
+</dialog>
+</body></html>

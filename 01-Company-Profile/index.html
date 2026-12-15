@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company profile</title>
+  <meta name="description" content="">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <noscript>Please enable JavaScript to view this company profile.</noscript>
+  <a class="skip" href="#home" data-text="skip"></a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img alt=""><span></span></a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" data-text="home" aria-current="location"></a>
+        <a href="#about" data-text="about"></a>
+        <a href="#services" data-text="services"></a>
+        <a href="#projects" data-text="projects"></a>
+        <a href="#contact" data-text="contact" class="mobile"></a>
+      </nav>
+      <div class="utilities">
+        <button id="language"><i data-icon="globe"></i><span></span><i data-icon="chevron"></i></button>
+        <a class="btn dark" href="#contact"><span data-text="contact"></span><i data-icon="out"></i></a>
+        <button id="menu" aria-expanded="false" aria-controls="navigation" class="mobile" data-icon="menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" aria-labelledby="headline">
+      <div class="photos"></div>
+      <div class="wrap hero">
+        <div class="copy">
+          <p class="eyebrow" data-field="industry"></p>
+          <h1 id="headline"><span data-field="lineOne"></span><br><span data-field="lineTwo"></span><b>.</b></h1>
+          <p class="intro" data-field="intro"></p>
+          <div class="actions">
+            <a class="btn primary" href="#projects"><span data-text="ourProjects"></span><i data-icon="out"></i></a>
+            <a class="btn outline" href="#services"><span data-text="ourServices"></span><i data-icon="down"></i></a>
+          </div>
+        </div>
+        <div class="slidebar">
+          <div class="controls">
+            <button class="circle" data-icon="left" id="prev"></button>
+            <button class="circle" data-icon="right" id="next"></button>
+            <div class="progress" aria-hidden="true"><strong></strong><div><span></span></div><span></span></div>
+          </div>
+          <button class="featured" aria-haspopup="dialog">
+            <span aria-live="polite" aria-atomic="true"><strong></strong><small></small></span>
+            <span class="circle" data-icon="out"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <ul class="wrap stats"></ul>
+
+    <section id="about" class="block">
+      <div class="wrap split">
+        <img class="team" loading="lazy" width="1448" height="1086" alt="">
+        <div>
+          <p class="eyebrow" data-text="about"></p>
+          <h2 data-field="about.heading"></h2>
+          <p data-field="about.text"></p>
+          <p data-field="about.approach"></p>
+          <a href="#contact" class="text-link"><span data-text="contact"></span><i data-icon="out"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap split" id="services">
+      <div>
+        <p class="eyebrow" data-text="expertise"></p>
+        <h2 data-text="ourServices"></h2>
+      </div>
+      <div class="service-list"></div>
+    </section>
+
+    <section class="block wrap" id="projects">
+      <p class="eyebrow" data-text="portfolio"></p>
+      <h2 data-text="ourProjects"></h2>
+      <div class="gallery"></div>
+    </section>
+
+    <figure class="block wrap">
+      <blockquote data-field="testimonial.quote"></blockquote>
+      <figcaption><b data-field="testimonial.author"></b><span data-field="testimonial.role"></span></figcaption>
+    </figure>
+
+    <section id="contact" class="block">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow" data-text="contact"></p>
+          <h2 data-field="contactHeading"></h2>
+          <address>
+            <strong data-field="legalName"></strong>
+            <span data-field="office"></span>
+            <span data-field="hours"></span>
+            <a id="phone"></a>
+            <a id="email"></a>
+          </address>
+        </div>
+        <form>
+          <label><span data-text="name"></span><input name="client" required maxlength="80" autocomplete="name" pattern=".*\S.*"></label>
+          <label><span data-text="reply"></span><input name="reply" type="email" required maxlength="120" autocomplete="email"></label>
+          <label><span data-text="service"></span><select name="service"></select></label>
+          <label><span data-text="message"></span><textarea name="message" rows="4" maxlength="500" required></textarea></label>
+          <p class="note"></p>
+          <button class="btn primary" type="submit"><span data-text="review"></span><i data-icon="right"></i></button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img alt=""><span></span></a>
+      <small></small>
+      <a href="#home" class="top"><span data-text="top"></span><i data-icon="up"></i></a>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="dialog-title">
+    <button class="circle close" data-icon="close" autofocus></button>
+    <img class="detail-photo" alt="">
+    <div class="detail">
+      <p class="eyebrow"></p>
+      <h2 id="dialog-title"></h2>
+      <p class="detail-text"></p>
+      <div class="actions"></div>
+    </div>
+  </dialog>
+</body>
+</html>

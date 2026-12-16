@@ -3,16 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sitefolio — Freelance web design, demos &amp; pricing</title>
+<title>Paragon Solution</title>
+
 <meta name="description" content="Explore 11 website demos, compare template prices from RM 39 and create a project brief for a personal quote.">
+<script>
+// Resolve the colour scheme before the first paint.
+function read(key, fallback, session = false) {
+  try { return (session ? sessionStorage : localStorage).getItem("sitefolio-" + key) ?? fallback; }
+  catch { return fallback; }
+}
+function write(key, value, session = false) {
+  try { (session ? sessionStorage : localStorage).setItem("sitefolio-" + key, value); } catch {}
+}
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+let themeChoice = read("theme", "");
+function applyTheme() {
+  const dark = themeChoice ? themeChoice === "dark" : systemTheme.matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  document.querySelectorAll(".theme-toggle").forEach(control => {
+    control.setAttribute("aria-label", label);
+    control.title = label;
+  });
+}
+applyTheme();
+systemTheme.addEventListener("change", applyTheme);
+</script>
 <style>
+:root {
+  color-scheme: light;
+  --ink: #131925;
+  --blue: #304dec;
+  --action: #304dec;
+  --line: #dfe3ec;
+  --page: #fcfcfa;
+  --surface: #fff;
+  --band: #edf1ff;
+  --inset: #f6f8ff;
+  --muted: #505d74;
+  --tint-line: #cbd4f4;
+  --link: #2946d4;
+  --field-border: #bec8df;
+  --hover: #e6ecff;
+  --footer: #142038;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f0f2fb;
+  --blue: #a5b4ff;
+  --action: #4158dd;
+  --line: #343d50;
+  --page: #10141d;
+  --surface: #191f2c;
+  --band: #171f35;
+  --inset: #222b3d;
+  --muted: #bbc4d8;
+  --tint-line: #3c4965;
+  --link: #aabaff;
+  --field-border: #52617e;
+  --hover: #303d5a;
+  --footer: #090e18;
+}
 @font-face{font-family:DM;src:url(02-Homestay/assets/dm-sans.woff2);font-display:swap}
 @font-face{font-family:Editorial;src:url(07-Photographer-Portfolio/assets/italic.woff2);font-display:swap;font-style:italic}
-:root{--ink:#131925;--blue:#304dec;--line:#dfe3ec}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body,h1,h2,h3,p{margin:0}
-body{font:16px/1.5 DM,Arial,sans-serif;color:var(--ink);background:#fcfcfa}
+body{font:16px/1.5 DM,Arial,sans-serif;color:var(--ink);background:var(--page)}
 a,button,textarea{font:inherit;color:inherit}
 a,button{cursor:pointer;text-decoration:none}
 button{border:0;padding:0;background:none}
@@ -24,19 +82,17 @@ svg{height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .flex,.brand,.pill,.mast,.tools,.cardhead{display:flex;align-items:center;gap:12px}
 .mast,.cardhead,footer .flex{justify-content:space-between}
 .mast{height:82px}
-.brand{font-size:29px;font-weight:850;letter-spacing:-.066em;gap:9px}
-.brand svg{width:35px;height:36px;color:var(--blue);fill:currentColor;stroke:none}
 .tools{gap:34px;font-size:15px;font-weight:600}
-.tools>button:hover,footer a:hover{color:var(--blue)}
-.pill{background:var(--blue);color:white;border-radius:36px;justify-content:center;padding:15px 24px;font-weight:650;gap:15px;width:fit-content;transition:transform .2s}
+.tools .quote:hover{color:white;background:#263bbd;border-color:#263bbd}
+.pill{background:var(--action);color:white;border-radius:36px;justify-content:center;padding:15px 24px;font-weight:650;gap:15px;width:fit-content;transition:transform .2s}
 .pill:hover{transform:translateY(-2px)}
 .tools .pill{padding:9px 17px;border:1px solid #d4d9e3;background:white;color:var(--ink);gap:9px}
 .tools .pill svg{width:17px}
-.hero{text-align:center;background:#edf1ff;padding:clamp(38px,4.6vw,74px) 5%}
+.hero{text-align:center;background:var(--band);padding:clamp(38px,4.6vw,74px) 5%}
 h1{font-size:clamp(44px,5.65vw,88px);line-height:1.17;letter-spacing:-.069em;font-weight:650}
 em{font:italic 1.13em/1 Editorial,Georgia;letter-spacing:-.05em;color:var(--blue);position:relative;display:inline-block}
 em svg{position:absolute;bottom:.07em;left:0;width:100%;height:.095em;stroke-width:4}
-.close{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:white}
+.close{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--surface)}
 .close:hover{color:var(--blue)}
 #demos{padding:clamp(30px,3.6vw,55px) 0 75px}
 h2{font-weight:640;line-height:1.12;letter-spacing:-.062em}
@@ -47,20 +103,20 @@ article{position:relative}
 .card:hover img{transform:scale(1.035)}
 .cardhead{margin:17px 0 6px;justify-content:start;gap:8px;padding-right:0}
 h3{font-size:clamp(20px,1.55vw,25px);font-weight:675;letter-spacing:-.045em;line-height:1.2}
-.cardhead svg{width:17px;color:#58627a}
+.cardhead svg{width:17px;color:var(--muted)}
 .card:hover h3{color:var(--blue)}
-article p{color:#5a6273;font-size:15px;line-height:1.55;max-width:95%}
+article p{color:var(--muted);font-size:15px;line-height:1.55;max-width:95%}
 article{container-type:inline-size}
-footer{background:#142038;color:white;padding:45px 0}
+footer{background:var(--footer);color:white;padding:45px 0}
 footer .flex{flex-wrap:wrap;gap:22px}
 footer p{margin-top:8px;color:#d9dfe9}
 footer h2{font-size:32px}
 footer .pill{background:#fff;color:#172643}
-dialog{border:0;border-radius:20px;color:var(--ink);padding:32px;width:min(500px,93%);max-height:90dvh}
+dialog{background:var(--surface);border:0;border-radius:20px;color:var(--ink);padding:32px;width:min(500px,93%);max-height:90dvh}
 dialog::backdrop{background:#17224299;backdrop-filter:blur(5px)}
 dialog h2{font-size:32px;margin:0 36px 20px 0}
 .close{position:absolute;top:21px;right:20px}
-dialog p,li{color:#4c566d;margin:12px 0;line-height:1.65}
+dialog p,li{color:var(--muted);margin:12px 0;line-height:1.65}
 ol{padding-left:20px}
 li::marker{color:var(--blue);font-weight:700}
 dialog .pill{font-size:15px;margin-top:20px}
@@ -70,11 +126,11 @@ textarea{display:block;border:1px solid var(--line);padding:12px;border-radius:8
 }
 @media(max-width:760px){
 .mast{height:68px}.tools{gap:15px;font-size:13px}.tools .pill{padding:8px 10px;gap:5px}
-.brand{font-size:24px;gap:6px}.brand svg{width:27px}
+
 dialog{padding:26px 20px}
 }
 @media(max-width:580px){h1{font-size:clamp(40px,10.7vw,54px)}em{display:block;width:fit-content;margin:.06em auto 0}.grid{grid-template-columns:100%;gap:30px}.wrap{width:89%}}
-@media(max-width:390px){.tools{gap:10px}.tools .pill svg{display:none}.brand{font-size:21px}.tools{font-size:12px}.mast{gap:5px}.tools .pill{padding:7px 8px}}
+@media(max-width:390px){.tools{gap:10px}.tools .pill svg{display:none}.tools{font-size:12px}.mast{gap:5px}.tools .pill{padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 /* Navigation and viewing preferences */
 body:has(dialog[open]){overflow:hidden}
@@ -82,7 +138,7 @@ body:has(dialog[open]){overflow:hidden}
 .mast nav{display:flex;align-items:center;gap:clamp(20px,2.4vw,42px);font-size:15px;font-weight:570}
 .mast nav :is(a,button):hover,.text-link{color:var(--blue)}
 .tools{gap:12px}
-.tools .quote{background:var(--blue);color:white;border-color:var(--blue)}
+.tools .quote{background:var(--action);color:white;border-color:var(--action)}
 .pill{white-space:nowrap}
 .pill span[aria-hidden]{font-size:1.18em;line-height:1}
 :is(.quiet, .quiet *){scroll-behavior:auto!important;transition:none!important;animation:none!important}
@@ -90,11 +146,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.card:hover img,.pill:hover{transform:none}}
 #intro{padding:0;width:min(548px,93%);max-height:93dvh;overscroll-behavior:contain;box-shadow:0 24px 90px #05113133}
 #intro::backdrop{background:#10214280;backdrop-filter:blur(6px)}
-.art{position:absolute;inset:0 0 auto;height:140px;pointer-events:none;overflow:hidden;background:linear-gradient(#eef3ff,transparent)}
+.art{position:absolute;inset:0 0 auto;height:140px;pointer-events:none;overflow:hidden;background:linear-gradient(var(--band),transparent)}
 .art svg{width:61%;height:100%;margin-left:auto;stroke:var(--blue);stroke-width:1.15;mask-image:linear-gradient(to left,#000b,transparent)}
 .intro-content{position:relative;padding:32px 38px}
-#intro .brand{font-size:23px;gap:6px}
-#intro .brand svg{width:27px;height:27px}
 #welcome{font-size:clamp(34px,4vw,46px);margin:24px 0 28px;outline:none}
 #welcome em,.price-heading em,#questions em{display:inline;margin:0}
 .notice{display:grid;grid-template-columns:24px 1fr;gap:12px;margin-top:20px}
@@ -103,7 +157,7 @@ body:has(dialog[open]){overflow:hidden}
 #intro p,#panel p{font-size:15px;line-height:1.5;margin:6px 0 0}
 .motion{display:flex;gap:10px;align-items:center;margin-top:20px;font-weight:630;font-size:15px;cursor:pointer}
 .motion input{width:18px;height:18px;accent-color:var(--blue);margin:0;flex:none}
-#motion-note{color:#5a6376;font-size:13px;display:block;padding:3px 0 0 28px}
+#motion-note{color:var(--muted);font-size:13px;display:block;padding:3px 0 0 28px}
 #terms{margin-top:20px;border-block:1px solid var(--line)}
 #terms summary{font-size:15px;padding:14px 0}
 #terms p{margin:0 0 15px}
@@ -115,17 +169,17 @@ details[open]>summary:after{content:"−"}
 summary:hover{color:var(--blue)}
 
 /* Freelance packages */
-#pricing{background:#edf1ff;padding:clamp(50px,6vw,90px) 0}
+#pricing{background:var(--band);padding:clamp(50px,6vw,90px) 0}
 .price-heading,.systems,.footlinks{display:flex;align-items:center;justify-content:space-between;gap:22px}
 .price-heading{margin-bottom:38px}
 .price-heading h2,#questions{font-size:clamp(40px,4.2vw,68px)}
-.price-heading p{color:#475271;max-width:48ch}
+.price-heading p{color:var(--muted);max-width:48ch}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.plan{background:white;border:1px solid #d7dff6;border-radius:18px;display:flex;flex-direction:column;padding:clamp(20px,2.1vw,32px)}
+.plan{background:white;border:1px solid var(--tint-line);border-radius:18px;display:flex;flex-direction:column;padding:clamp(20px,2.1vw,32px)}
 .plan.featured{color:white;background:#253fda;border-color:#253fda;box-shadow:0 12px 32px #13269b22}
 
 .plan h3{font-size:clamp(23px,2vw,32px)}
-.systems p,.answers p{color:#505d74}
+.systems p,.answers p{color:var(--muted)}
 
 .plan .rate{font-size:14px;display:flex;align-items:baseline;gap:9px}
 .rate strong{font-size:clamp(33px,3vw,50px);letter-spacing:-.058em;line-height:1.25;font-weight:670}
@@ -139,7 +193,7 @@ summary:hover{color:var(--blue)}
 .featured .pill{border-color:white}
 .plan .pill:hover{background:#e7edff}
 
-.systems{border-top:1px solid #cbd4f4;padding-top:32px}
+.systems{border-top:1px solid var(--tint-line);padding-top:32px}
 .systems h3{font-size:26px;margin-bottom:8px}
 .systems .pill{background:#142038}
 #faq{display:grid;grid-template-columns:2fr 3fr;gap:6%;padding:clamp(55px,7vw,110px) 0}
@@ -153,12 +207,12 @@ summary:hover{color:var(--blue)}
 .footlinks strong{font-size:22px;letter-spacing:-.05em;color:white;margin-right:auto}
 .footlinks a:hover{color:white}
 
-/* Favourites and brief */
+/* Project brief */
 #modal{width:min(535px,93%);overscroll-behavior:contain}
-#panel :is(input,select,textarea){font:inherit;color:inherit;background:#fff;border:1px solid #bec8df;padding:11px;border-radius:9px;width:100%;margin-top:6px}
+#panel :is(input,select,textarea){font:inherit;color:inherit;background:var(--page);border:1px solid var(--field-border);padding:11px;border-radius:9px;width:100%;margin-top:6px}
 #panel label{display:block;font-size:15px;font-weight:650;margin-top:17px}
 #panel :is(input,select,textarea){font-size:16px;font-weight:400;font-family:inherit}
-#panel #estimate{margin:5px 0 0;font-size:14px;color:#3045c3}
+#panel #estimate{margin:5px 0 0;font-size:14px;color:var(--link)}
 #panel .pill{width:100%}
 #panel .text-link{display:block;margin:14px auto 0}
 @media(max-width:1050px){
@@ -198,7 +252,6 @@ summary:hover{color:var(--blue)}
   .tools{gap:6px}
   .tools .pill{padding:8px}
   .mast nav{font-size:13px}
-  .brand{font-size:21px}
 }
 @media(max-width:365px){
   .mast nav{margin-left:auto}
@@ -225,17 +278,17 @@ summary:hover{color:var(--blue)}
 #demos article{display:flex;flex-direction:column}
 .card{flex:1}
 .card-rate{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:17px}
-.card-rate div{color:#555f74;font-size:13px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px}
+.card-rate div{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px}
 .card-rate strong{color:var(--ink);font-size:20px;letter-spacing:-.04em}
-.card-rate button{color:#2946d4;white-space:nowrap;font-weight:650;font-size:14px;padding:9px 0}
+.card-rate button{color:var(--link);white-space:nowrap;font-weight:650;font-size:14px;padding:9px 0}
 .card-rate button:hover{text-decoration:underline}
 @container (max-width:335px){.card-rate div{display:grid}.card-rate strong{font-size:18px}}
 
 /* Rate sheet */
 .rates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px}
-.rates section{display:flex;flex-direction:column;background:#fff;border:1px solid #dbe1f4;border-radius:18px;padding:clamp(20px,2vw,34px)}
+.rates section{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2vw,34px)}
 .rates h3,.extras h3{font-size:clamp(24px,2vw,32px)}
-.rates p,.extras p{color:#505d74;font-size:15px;margin:10px 0 24px}
+.rates p,.extras p{color:var(--muted);font-size:15px;margin:10px 0 24px}
 #fixed,#tiered{display:grid;flex:1}
 .price-row,.columns{width:100%;display:grid;grid-template-columns:1fr auto 18px;align-items:center;gap:10px;text-align:left;padding:15px 0}
 .price-row{border-top:1px solid var(--line);font-weight:550}
@@ -243,35 +296,35 @@ summary:hover{color:var(--blue)}
 .price-row strong{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
 .view-arrow{justify-self:end;color:var(--blue);font-size:19px}
 #tiered .price-row,.columns{grid-template-columns:1.65fr 1fr 1.18fr 1fr 18px}
-.columns{color:#59647b;padding-top:0;font-size:14px;font-weight:600}
+.columns{color:var(--muted);padding-top:0;font-size:14px;font-weight:600}
 #tiered strong small{position:absolute;clip-path:inset(50%)}
-#pricing .scope-note{color:#475271;padding-top:18px;font-size:15px}
+#pricing .scope-note{color:var(--muted);padding-top:18px;font-size:15px}
 .extras{margin:40px 0 28px}
 #extras{display:grid;grid-template-columns:repeat(2,1fr);gap:0 6%;margin:22px 0}
-#extras div{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:13px 0;border-top:1px solid #cbd4f4}
+#extras div{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:13px 0;border-top:1px solid var(--tint-line)}
 #extras dd{margin:0;font-weight:650;text-align:right}
 .extras p{max-width:90ch}
 #modal .close{position:sticky;float:right;top:0;right:auto;margin:-7px -6px 0 6px;z-index:1}
 #modal[data-columns="3"]{width:min(1100px,95%)}
 #modal[data-columns="1"] .plans{grid-template-columns:1fr}
 #modal .plans{gap:14px;margin:20px 0 16px}
-#modal .plan{padding:20px;display:flex;background:#f6f8ff;min-width:0}
+#modal .plan{padding:20px;display:flex;background:var(--inset);min-width:0}
 #modal .plan.featured{background:#253fda}
 #modal .plan h3{font-size:22px}
 #modal .plan .rate{margin:6px 0 3px}
 #modal .plan .rate strong{font-size:31px}
 #modal .plan .eta{margin:0 0 14px;opacity:.9}
-#modal .scope{display:grid;align-content:start;gap:4px;border-block:1px solid #cdd6f2;padding:13px 0;font-size:14px;line-height:1.45}
+#modal .scope{display:grid;align-content:start;gap:4px;border-block:1px solid var(--tint-line);padding:13px 0;font-size:14px;line-height:1.45}
 #modal .scope b{font-size:15px}
 #modal .featured .scope{border-color:#ffffff52}
 #modal .plan ul{padding:15px 0 7px;border:0}
 #modal .plan li{font-size:14px;line-height:1.45;gap:8px;margin-bottom:10px}
 #modal .plan .pill{font-size:14px;margin:0;padding:12px 6px}
-#modal .system-quote{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#f5f6fa;border-radius:12px;padding:15px 19px;margin-bottom:16px}
+#modal .system-quote{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--inset);border-radius:12px;padding:15px 19px;margin-bottom:16px}
 #modal .system-quote p{font-size:14px;margin-top:3px}
 #modal .system-quote button{margin:0;flex:none}
 #modal .plan-picker{display:none}
-#brief-scope{font-size:14px;color:#46516a;margin-top:10px}
+#brief-scope{font-size:14px;color:var(--muted);margin-top:10px}
 #brief-scope summary{color:var(--blue)}
 #brief-scope li{margin:6px 0;line-height:1.45}
 #brief-scope ul{padding-left:20px}
@@ -294,8 +347,8 @@ summary:hover{color:var(--blue)}
   #modal[data-columns="3"] .plans{margin-top:10px}
   #modal[data-columns="3"] .plan:not(.selected){display:none}
   #modal .plan-picker{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:5px;margin:16px 0 0}
-  .plan-picker button{background:white;border:1px solid #cad2ed;border-radius:10px;font-size:13px;line-height:1.4;font-weight:650;padding:8px 0}
-  .plan-picker button[aria-pressed=true]{background:#edf1ff;border-color:var(--blue);color:#243fd5}
+  .plan-picker button{background:var(--surface);border:1px solid var(--tint-line);border-radius:10px;font-size:13px;line-height:1.4;font-weight:650;padding:8px 0}
+  .plan-picker button[aria-pressed=true]{background:var(--band);border-color:var(--blue);color:var(--link)}
   .plan-picker span{display:block;font-size:12px;font-weight:500}
   #modal .system-quote{display:block}
   #modal .system-quote button{margin-top:8px}
@@ -305,7 +358,7 @@ summary:hover{color:var(--blue)}
   #tiered .price-row{position:relative;grid-template-columns:1fr 1.3fr 1fr;gap:10px 4px}
   #tiered .price-row span:first-child{grid-column:1/-1;padding-right:22px}
   #tiered .price-row .view-arrow{position:absolute;right:0;top:14px}
-  #tiered strong small{position:static;clip-path:none;display:block;font-weight:500;color:#505d74;font-size:12px}
+  #tiered strong small{position:static;clip-path:none;display:block;font-weight:500;color:var(--muted);font-size:12px}
   .price-row,#extras{font-size:15px}
 }
 @media(max-width:380px){
@@ -321,15 +374,15 @@ summary:hover{color:var(--blue)}
   #extras div{font-size:14px}
   #extras dd{min-width:95px}
   #panel #addon-options label{grid-template-columns:18px 1fr}
-  #addon-options strong{grid-column:2;text-align:left;margin-top:-8px;color:#505d74}
+  #addon-options strong{grid-column:2;text-align:left;margin-top:-8px;color:var(--muted)}
 }
 /* Each design has a compact overview and an expandable page guide. */
 .scope-tools{display:flex;align-items:center;gap:12px 24px;justify-content:space-between;flex-wrap:wrap}
 #panel .scope-tools p{margin:0;flex:1 1 32ch}
-#panel .scope-toggle{display:inline-flex;align-items:center;gap:10px;border:1px solid #ccd5f6;border-radius:9px;padding:9px 13px;background:#f3f6ff;color:#233ebd;font-size:14px;font-weight:650}
+#panel .scope-toggle{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--tint-line);border-radius:9px;padding:9px 13px;background:var(--inset);color:var(--link);font-size:14px;font-weight:650}
 .scope-toggle::after{content:"+";font-size:19px;font-weight:500;line-height:1}
 .scope-toggle[aria-expanded=true]::after{content:"−"}
-#panel .scope-toggle:hover{background:#e6ecff}
+#panel .scope-toggle:hover{background:var(--hover)}
 #modal .plan > div:first-child{display:flex;flex-direction:column}
 #modal .plan .purpose{display:block;margin:8px 0 auto;font-size:14px;line-height:1.45}
 #modal .scope b{display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -338,7 +391,7 @@ summary:hover{color:var(--blue)}
 .outline dt{font-weight:700;margin-top:10px}
 .outline dd{margin:2px 0 0}
 #modal .outline dt:first-child{margin-top:4px}
-#modal #brief-scope .outline{margin-top:8px;border-left:2px solid #cad4ff;padding-left:14px}
+#modal #brief-scope .outline{margin-top:8px;border-left:2px solid var(--tint-line);padding-left:14px}
 #modal .plan .rate{margin-top:12px}
 #modal .plan .eta{font-size:13px}
 @media(max-width:800px){
@@ -363,15 +416,91 @@ summary:hover{color:var(--blue)}
 }
 @media(max-width:365px){
   .mast .quote{padding:7px 10px}
-  .mast .brand{font-size:20px}
+}
+
+/* Signature and colour scheme controls */
+.brand {
+  position: relative;
+  width: 100%;
+  max-width: 234px;
+  color: inherit;
+}
+.brand svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke-width: 2.65;
+}
+.brand span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mast .brand { max-width: clamp(214px, 21vw, 290px); }
+.intro-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.intro-heading .brand { max-width: min(70%, 223px); }
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--page);
+}
+.theme-toggle svg { width: 19px; height: 19px; }
+.theme-toggle:hover { color: var(--blue); border-color: currentColor; }
+[data-theme="dark"] .moon, [data-theme="light"] .sun { display: none; }
+[data-theme="dark"] #panel ::placeholder { color: #9daac3; opacity: 1; }
+[data-theme="dark"] .shot { box-shadow: 0 0 0 1px var(--line); }
+[data-theme="dark"] dialog { box-shadow: 0 0 0 1px var(--line), 0 18px 72px #0006; }
+[data-theme="dark"] dialog::backdrop,
+[data-theme="dark"] #intro::backdrop { background: #040810bf; }
+[data-theme="dark"] .systems .pill { background: var(--action); }
+[data-theme="dark"] .plan:not(.featured) .pill { background: var(--surface); color: var(--link); }
+[data-theme="dark"] .plan:not(.featured) .pill:hover { background: var(--hover); }
+@media (max-width: 680px) {
+  .mast .brand { max-width: min(43vw,210px); flex: 1; min-width: 0; }
+  .mast .brand svg { stroke-width: 3.2; }
+  .mast .theme-toggle { flex-basis: 38px; height: 38px; border-color: transparent; }
+  .mast .tools { gap: 3px; }
+}
+@media (max-width: 375px) {
+  .mast .quote { padding: 8px 12px; }
+  .mast { gap: 6px; }
+  .mast .quote { padding-inline: 8px; }
 }
 </style>
 </head>
 <body id="top">
 <svg style="display:none" aria-hidden="true"><defs>
+<symbol id="signature" viewBox="0 0 392 92">
+  <g transform="rotate(-1 196 46)">
+    <path d="M9 42C-9 32 58 1 75 19C86 32 50 50 28 47 M48 24C39 33 23 59 18 70C24 57 35 40 43 30"/>
+    <path d="M60 46C57 39 39 54 43 59C46 63 58 49 62 44C50 65 64 59 77 43C82 35 76 34 74 40Q72 45 84 43C74 57 73 64 91 49"/>
+    <path d="M103 43C98 36 82 53 86 56C90 59 101 46 105 41C92 63 106 55 113 48 M125 41C120 36 104 52 108 55C113 58 123 45 127 39C115 65 96 87 88 81C80 74 123 55 136 44"/>
+    <path d="M143 38C132 40 126 58 138 52C146 48 149 32 142 38C137 44 150 48 159 37L149 53C155 46 175 27 169 41C158 59 173 49 183 41"/>
+    <g transform="translate(18 4)">
+    <path d="M208 32C231 16 222 6 201 18C165 41 237 37 204 53C185 62 158 59 185 47C209 37 228 44 234 36"/>
+    <path d="M236 35C224 37 219 55 231 49C239 44 242 30 235 35C230 41 241 46 253 33C278 6 259 5 247 33C237 54 246 55 264 35C247 58 267 49 276 34C260 60 288 42 302 16C285 39 272 68 311 33C297 54 308 50 320 38 M280 30Q302 27 319 28 M315 25l1-2"/>
+    <path d="M326 32C317 32 307 52 320 46C328 42 333 26 325 32C319 38 332 43 341 32L332 47C342 35 357 24 351 36C337 55 357 43 368 33"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="moon" viewBox="0 0 24 24">
+  <path d="M20.8 14.3A9.15 9.15 0 0 1 9.7 3.2a9.15 9.15 0 1 0 11.1 11.1Z"/>
+</symbol>
+<symbol id="sun" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="4"/>
+  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+</symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol></defs></svg>
 <header class="wrap mast">
-  <a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 1 18 10-18 10L0 11zm-13 17 13 7 13-7 5 3-18 10L0 21z"/></svg>Sitefolio</a>
+  <a class="brand" href="#top"><span>Paragon Solution</span><svg viewBox="0 0 392 92" aria-hidden="true"><use href="#signature"/></svg></a>
   <nav aria-label="Catalogue">
     <a href="#demos">Website demos</a>
     <a href="#pricing">Pricing</a>
@@ -379,6 +508,10 @@ summary:hover{color:var(--blue)}
     <button id="how">How it works</button>
   </nav>
   <div class="tools">
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
+      <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    </button>
     <button class="pill quote" data-quote>Get a quote <svg class="line-icon" aria-hidden="true"><use href="#arrow"/></svg></button>
   </div>
 </header>
@@ -517,13 +650,19 @@ summary:hover{color:var(--blue)}
 <footer>
   <div class="wrap">
     <div class="flex"><div><h2>Tell me about your project.</h2><p>Share your idea on WhatsApp for a personal quote.</p></div><a class="pill" id="chat" target="_blank" rel="noopener noreferrer">Chat on WhatsApp <svg class="line-icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
-    <div class="footlinks"><strong>Sitefolio</strong><button id="terms-link">Terms &amp; conditions</button><button id="view-link">Viewing preferences</button><a href="#top">Back to top</a></div>
+    <div class="footlinks"><strong class="brand"><span>Paragon Solution</span><svg viewBox="0 0 392 92" aria-hidden="true"><use href="#signature"/></svg></strong><button id="terms-link">Terms &amp; conditions</button><button id="view-link">Viewing preferences</button><a href="#top">Back to top</a></div>
   </div>
 </footer>
 <dialog id="intro" aria-labelledby="welcome">
   <div class="art" aria-hidden="true"><svg viewBox="0 0 320 135" preserveAspectRatio="none"><g id="waves"></g></svg></div>
   <div class="intro-content">
-    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 1 18 10-18 10L0 11zm-13 17 13 7 13-7 5 3-18 10L0 21z"/></svg>Sitefolio</div>
+    <div class="intro-heading">
+      <div class="brand"><span>Paragon Solution</span><svg viewBox="0 0 392 92" aria-hidden="true"><use href="#signature"/></svg></div>
+      <button type="button" class="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="moon" aria-hidden="true"><use href="#moon"/></svg>
+      <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    </button>
+    </div>
     <h2 id="welcome" tabindex="-1" autofocus>Before you <em>explore.</em></h2>
     <div class="notice">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.1m3 0h.1M7 13h6m-6 3h9"/></svg>
@@ -538,7 +677,7 @@ summary:hover{color:var(--blue)}
     <details id="terms"><summary>Terms &amp; conditions</summary>
       <p>Use these previews to evaluate my freelance services. Please ask before copying, republishing or reselling any design, code or image.</p>
       <p>Prices apply to the listed scope. Add-ons, third-party fees and custom work are separate. We’ll agree on the final deliverables, payment schedule, usage rights, revisions and timeline in writing before work starts. Browsing or creating a brief places no order.</p>
-      <p>Your viewing preference is stored in this browser when available. Opening WhatsApp passes your brief to WhatsApp as a draft. Review it before sending. Individual demos may save sample entries on your device.</p>
+      <p>Your theme and motion preferences are stored in this browser when available. Opening WhatsApp passes your brief to WhatsApp as a draft. Review it before sending. Individual demos may save sample entries on your device.</p>
     </details>
     <button class="pill" id="enter">Continue to catalogue <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
   </div>
@@ -937,14 +1076,16 @@ function button(title, fn, cls = "") {
   return b;
 }
 
+all(".theme-toggle").forEach(control => {
+  control.onclick = () => {
+    themeChoice = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    write("theme", themeChoice);
+    applyTheme();
+  };
+});
+applyTheme();
+
 // Show the visitor guide once per tab. Browsing still works without storage.
-function read(key, fallback, session = false) {
-  try { return (session ? sessionStorage : localStorage).getItem("sitefolio-" + key) ?? fallback; }
-  catch { return fallback; }
-}
-function write(key, value, session = false) {
-  try { (session ? sessionStorage : localStorage).setItem("sitefolio-" + key, value); } catch {}
-}
 for (let i = 0; i < 21; i++) {
   const stroke = document.createElementNS("http://www.w3.org/2000/svg", "path");
   stroke.setAttribute("d", "M0 " + (28+i*3) + " C105 " + (-52+i*3) + " 157 " + (148-i*5) + " 330 " + (85-i*6));
@@ -1153,7 +1294,7 @@ $("#how").onclick = $("#guide").onclick = () => {
 function whatsappUrl(message) {
   return "https://wa.me/601151811980?text=" + encodeURIComponent(message);
 }
-$("#chat").href = whatsappUrl("Hi! I saw your Sitefolio catalogue and would like to discuss a website for my business. Could you help me choose a package?");
+$("#chat").href = whatsappUrl("Hi! I saw your Paragon Solution catalogue and would like to discuss a website for my business. Could you help me choose a package?");
 function brief(name = project, selection = plan) {
   project = name;
   plan = selection;

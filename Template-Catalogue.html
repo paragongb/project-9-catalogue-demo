@@ -1394,13 +1394,24 @@ function brief(name = project, selection = plan) {
     const rate = estimate();
     const selected = offersFor(project).find(offer => offer.name === plan);
     const additional = extras.filter(([label]) => selectedExtras.has(label)).map(([label,price]) => label + " (" + price + ")");
-    return [plan === custom ? "Hi! I’d like a quote for a custom system." : "Hi! I’d like a website quote.", "Website: " + (project || help),
-      "Package: " + plan + (rate ? " — " + rate : ""),
-      selected ? selected.pageLabel + " · " + selected.pages : "",
-      selected ? [...selected.features, selected.revisions].map(line => "• " + line).join("\n") : "",
+    const packageDetails = [
+      "Website: " + (project || help),
+      "Package: " + plan + (rate ? " — " + rate : "")
+    ].join("\n");
+    const scope = selected ? [
+      selected.pageLabel + " · " + selected.pages,
+      ...[...selected.features, selected.revisions].map(line => "• " + line)
+    ].join("\n") : "";
+    const addOns = additional.length ? ["Optional extras:", ...additional.map(item => "• " + item)].join("\n") : "";
+    return [
+      plan === custom ? "Hi! I’d like a quote for a custom system." : "Hi! I’d like a website quote.",
+      packageDetails,
+      scope,
       selected && products[project].system ? "Website only · Live system priced separately." : "",
-      additional.length ? "Optional extras: " + additional.join(", ") : "",
-      "Timing: " + (timeline.trim() || "Flexible"), notes.trim()].filter(Boolean).join("\n");
+      addOns,
+      "Timing: " + (timeline.trim() || "Flexible"),
+      notes.trim()
+    ].filter(Boolean).join("\n\n");
   }
   panel.append(button("Browse demos", () => browse("#demos"), "text-link"));
 }
